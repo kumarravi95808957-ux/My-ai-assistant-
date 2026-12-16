@@ -1,0 +1,8 @@
+{
+  "appId": "com.myassistant.ai",
+  "appName": "My AI Assistant",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

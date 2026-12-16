@@ -1,0 +1,13 @@
+{
+  "name": "my-ai-assistant",
+  "version": "2.0.0",
+  "description": "A-Z Voice AI Assistant with Android Accessibility Automation & Desktop Gmail Sync",
+  "scripts": {
+    "build": "echo 'Static web files ready'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  }
+}

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My AI Assistant Pro</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #1e293b;
+      --border: #334155;
+      --primary: #3b82f6;
+      --accent: #8b5cf6;
+      --success: #10b981;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    header {
+      text-align: center;
+      padding: 6px 0;
+    }
+    header h1 {
+      font-size: 20px;
+      margin: 0;
+      background: linear-gradient(90deg, #60a5fa, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    header p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: white;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    input:last-child { margin-bottom: 0; }
+    .mic-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px;
+      text-align: center;
+    }
+    #micBtn {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(59, 130, 246, 0.45);
+      transition: transform 0.15s ease;
+    }
+    #micBtn:active { transform: scale(0.95); }
+    #micBtn.listening {
+      background: var(--danger);
+      box-shadow: 0 0 28px rgba(239, 68, 68, 0.75);
+    }
+    #status {
+      margin-top: 14px;
+      font-size: 13px;
+      color: #e2e8f0;
+      line-height: 1.4;
+      min-height: 36px;
+    }
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .toggle-info h3 {
+      margin: 0;
+      font-size: 14px;
+    }
+    .toggle-info p {
+      margin: 3px 0 0;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 52px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #475569;
+      transition: .3s;
+      border-radius: 28px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .3s;
+      border-radius: 50%;
+    }
+    input:checked + .slider { background-color: var(--success); }
+    input:checked + .slider:before { transform: translateX(24px); }
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-perm {
+      padding: 10px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .log-box {
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: var(--muted);
+      max-height: 95px;
+      overflow-y: auto;
+      font-family: monospace;
+    }
+    .badge {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 10px;
+      background: #334155;
+      color: #cbd5e1;
+    }
+    .badge.on { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI Phone Commander</h1>
+      <p>A-Z Voice Automation & Desktop Gmail Sync</p>
+    </header>
+
+    <!-- Voice Assistant Card -->
+    <div class="card mic-section">
+      <button id="micBtn">BOLIYE</button>
+      <div id="status">Mic dabakar koi bhi kaam bolein (Call, WhatsApp, SMS, App, Click, Scroll...)</div>
+    </div>
+
+    <!-- Desktop Gmail Sync Toggle Card -->
+    <div class="card">
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <h3>Desktop Gmail Auto-Sync <span id="syncBadge" class="badge">OFF</span></h3>
+          <p>Phone notifications, SMS & WhatsApp chats seedha Desktop Gmail par bhejein</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="gmailSyncToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div style="margin-top: 12px;">
+        <input type="email" id="desktopEmail" placeholder="Desktop Gmail ID (e.g. mypc@gmail.com)" />
+        <input type="url" id="webhookUrl" placeholder="Google Apps Script Webhook URL" />
+      </div>
+    </div>
+
+    <!-- API & Permissions Card -->
+    <div class="card">
+      <div class="card-title">API Key & Android Permissions</div>
+      <input type="password" id="apiKey" placeholder="Gemini API Key yahan paste karein" />
+      <div class="btn-grid">
+        <button class="btn-perm" id="accPermBtn">1. Accessibility On Karein</button>
+        <button class="btn-perm" id="notifPermBtn">2. Notification Access On</button>
+      </div>
+    </div>
+
+    <!-- Activity Log -->
+    <div class="card">
+      <div class="card-title">Live Automation & Sync Log</div>
+      <div class="log-box" id="logBox">System ready...</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
