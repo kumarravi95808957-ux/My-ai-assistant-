@@ -13,6 +13,11 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Prepare Web Folder
+        run: |
+          mkdir -p www
+          cp index.html app.js www/
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -33,9 +38,9 @@ jobs:
         run: |
           mkdir -p android/app/src/main/res/xml
           mkdir -p android/app/src/main/java/com/myassistant/ai
-          cp native-files/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
-          cp native-files/accessibility_service_config.xml android/app/src/main/res/xml/accessibility_service_config.xml
-          cp native-files/*.kt android/app/src/main/java/com/myassistant/ai/
+          cp AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          cp accessibility_service_config.xml android/app/src/main/res/xml/accessibility_service_config.xml
+          cp *.kt android/app/src/main/java/com/myassistant/ai/
           npx cap sync android
 
       - name: Build Debug APK
